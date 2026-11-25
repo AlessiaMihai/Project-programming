@@ -1,6 +1,7 @@
 
 import pyxel
 from Chef import Chef
+from Station import create_stations
 
 
 class Game:
@@ -15,6 +16,7 @@ class Game:
         # Create the two chefs
         self.chef1 = Chef("up")
         self.chef2 = Chef("down")
+        self.stations = create_stations()
 
         pyxel.run(self.update, self.draw)
 
@@ -26,6 +28,9 @@ class Game:
     def draw(self):
 
         pyxel.cls(7)
+
+        for station in self.stations:
+            station.draw()
 
         # Draw both chefs
         self.chef1.draw()

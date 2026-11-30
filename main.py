@@ -2,13 +2,15 @@
 import pyxel
 from Chef import Chef
 from Station import create_stations
+from Board import Board
+
 
 
 class Game:
 
     def __init__(self):
 
-        pyxel.init(256, 256, title="Cooking Game")
+        pyxel.init(192, 176, title="Cooking Game", display_scale=4)
 
         # Load the sprites
         pyxel.load("assets/resources.pyxres")

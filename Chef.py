@@ -19,8 +19,8 @@ class Chef:
             self.x = 120
             self.y = 50
 
-            self.min_y = 0
-            self.max_y = 128 - self.height
+            self.min_y = 48
+            self.max_y = 88 - self.height
 
             self.x_image = 0
             self.y_image = 0
@@ -30,8 +30,8 @@ class Chef:
             self.x = 120
             self.y = 178
 
-            self.min_y = 128
-            self.max_y = 256 - self.height
+            self.min_y = 104
+            self.max_y = 160 - self.height
 
             self.x_image = 128
             self.y_image = 0

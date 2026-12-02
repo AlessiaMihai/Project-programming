@@ -1,0 +1,70 @@
+"""
+this file contains evry fixed value of the game such as screen sizes,
+the kitchen layout, stations, movement, times, points and penalties of the
+recipes in order to agree on names and positions.
+
+IMPORTANT:
+-positions are tile coordinates (col, row), not pixels
+-col goes from left to right and row goes from top to bottom
+-to convert a tile to screen pixels:
+    x=col*tile
+    y=board height + row*tile
+"""
+
+#SIZES
+tile = 16 #the side of one tile is 16 pixels
+cols = 12 #there are 12 columns on screen
+rows = 9 #there are 9 rows on screen
+service_board_height = 32 #height in pixels of the service board
+
+screen_width = cols * tile
+screen_height = service_board_height + rows * tile
+
+#KITCHEN LAYOUT
+floor = "floor" #walkable floor
+wall = "wall" #wall dividing the counter
+worktop = "worktop" #free worktop
+hand_over = "hand_over" #hand over surface
+bin_shared = "bin" #shared bin
+chop = "chop" #cutting board
+blender = "blender"
+pan ="pan"
+plates = "plates"
+serve = "serve"
+onion = "onion"
+egg = "egg"
+chorizo = "chorizo"
+tomato = "tomato"
+potato = "potato"
+
+#ingredient states
+raw = "raw"
+chopped = "chopped"
+blended = "blended"
+cooked = "cooked"
+
+
+layout = [
+    [onion, egg, chorizo, worktop, chop, worktop, blender, worktop, worktop,
+     worktop, worktop, serve], #row 0 in the upper zone
+    [floor, floor, floor, floor, floor, floor, floor, floor, floor, floor,
+     floor, floor, ], #row1 row of floors
+    [floor, floor, floor, floor, floor, floor, floor, floor, floor, floor,
+    floor, floor,],  # row2 row of floors
+    [floor, floor, floor, floor, floor, floor, floor, floor, floor, floor,
+     floor, floor, ], #row3 row of floors
+    [wall, hand_over, wall, hand_over, wall, bin_shared, wall, hand_over,
+     wall, wall, hand_over, wall], #row4 the middle
+    [floor, floor, floor, floor, floor, floor, floor, floor, floor, floor,
+     floor, floor, ], #row5 row of floors
+    [floor, floor, floor, floor, floor, floor, floor, floor, floor, floor,
+     floor, floor, ], #row6 row of floors
+    [floor, floor, floor, floor, floor, floor, floor, floor, floor, floor,
+     floor, floor, ], #row7 row of floors
+    [tomato, potato, worktop, worktop, worktop, chop, worktop, pan, worktop,
+     plates, worktop, worktop] #row8 last row
+
+]
+
+
+

@@ -20,7 +20,7 @@ class Chef:
             self.y = 50
 
             self.min_y = 48
-            self.max_y = 88 - self.height
+            self.max_y = 96 - self.height
 
             self.x_image = 0
             self.y_image = 0
@@ -70,7 +70,7 @@ class Chef:
         self.y = max(self.min_y, min(self.y, self.max_y))
 
         # Keep the chef inside the screen horizontally
-        self.x = max(0, min(self.x, 256 - self.width))
+        self.x = max(0, min(self.x, 192 - self.width))
 
     def draw(self):
         """Draw the chef."""

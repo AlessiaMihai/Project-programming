@@ -37,6 +37,15 @@ chorizo = "chorizo"
 tomato = "tomato"
 potato = "potato"
 
+# chef movement
+chef_speed = 2
+
+upper_min_y = service_board_height + tile
+upper_max_y = service_board_height + 3 * tile
+
+lower_min_y = service_board_height + 5 * tile
+lower_max_y = service_board_height + 7 * tile
+
 #ingredient states
 raw = "raw"
 chopped = "chopped"
@@ -65,6 +74,27 @@ layout = [
      plates, worktop, worktop] #row8 last row
 
 ]
+# SPRITE COORDINATES
+# Format: (image_bank, x_image, y_image, width, height)
 
+sprites = {
+    onion: (0, 32, 16, 16, 16),
+    egg: (0, 64, 16, 16, 16),
+    chorizo: (0, 48, 16, 16, 16),
+
+    chop: (0, 80, 64, 16, 16),
+    blender: (0, 96, 64, 16, 16),
+    hand_over:(0,48, 64 ,16, 16),
+    bin_shared:(0, 160 , 64, 16, 16),
+    tomato:(0, 0, 16, 16, 16),
+    potato:(0, 16, 16, 16, 16),
+    pan:(0, 112, 64, 16, 16),
+    plates:(0, 0 , 48, 16, 16)
+
+
+
+
+
+}
 
 

@@ -1,86 +1,66 @@
-# Importing the pyxel library
+
 import pyxel
-# Importing the Chef class to be able to use it in the Board class
 from Chef import Chef
+from Station import create_stations
 
 
 class Board:
-    """This class contains a simple board"""
+    """Class that manages the kitchen and the game."""
+
     def __init__(self, width: int, height: int):
-        """ Method that creates the board.
-        :param width: The width of the board
-        :param height: The height of the board
-        """
-        # Setting the attributes
+        """Initialize the board and create the game elements."""
+
         self.width = width
         self.height = height
-        # The board will contain a Chef in the middle of it, so one of
-        # the attributes of the board will be a Chef object. Note that what is
-        # at the middle of the board is the top left corner of the chef.
-        self.chef = Chef(self.width // 2, self.height // 2)
-        # In this init we also need to initialize pyxel
-        # This instruction is used to initialize pyxel, see API for more
-        # parameters
-        pyxel.init(self.width, self.height, title="Pyxel game demo",
-                   display_scale=4)
-        # Loading the pyxres file with the images
-        pyxel.load("assets/example.pyxres")
-        # Running the game, this will call the update and draw methods in every
-        # frame, see API for more
+
+        # Initialize Pyxel
+        pyxel.init(self.width, self.height,
+                   title="Cooking Game", display_scale=4)
+
+        # Load the sprites
+        pyxel.load("assets/resources.pyxres")
+
+        # Create both chefs
+        self.chef1 = Chef("up")
+        self.chef2 = Chef("down")
+
+        # Create the kitchen stations
+        self.stations = create_stations()
+
+        # Start the game
         pyxel.run(self.update, self.draw)
 
-    # Properties and setters
-    @property
-    def width(self) -> int:
-        return self.__width
-
-    @property
-    def height(self) -> int:
-        return self.__height
-
-    @width.setter
-    def width(self, width: int):
-        if not isinstance(width, int):
-            raise TypeError("The width must be an integer")
-        elif width < 1:
-            raise ValueError("The width must be a positive integer")
-        else:
-            self.__width = width
-
-    @height.setter
-    def height(self, height: int):
-        if not isinstance(height, int):
-            raise TypeError("The height must be an integer")
-        elif height < 1:
-            raise ValueError("The height must be a positive integer")
-        else:
-            self.__height = height
-
     def update(self):
-        """ This is the pyxel method that gets executed in every iteration of
-        the game (every frame). You need to put here all the code that has to
-        be executed in every frame. Now it contains the logic to exit the
-        program if Q key is pressed and to move the chef horizontally if an
-        arrow key is pressed."""
-        # To exit the game
-        if pyxel.btn(pyxel.KEY_Q):
-            pyxel.quit()
-        # To move the chef
-        if pyxel.btn(pyxel.KEY_LEFT):
-            self.chef.move("left", self.width)
-        if pyxel.btn(pyxel.KEY_RIGHT):
-            self.chef.move("right", self.width)
+        """Update the position of both chefs."""
+
+        self.chef1.update()
+        self.chef2.update()
+
+    def draw_kitchen(self):
+        """Draw the kitchen using the tilemap."""
+
+        pyxel.bltm(
+            0, 32,  # Screen position
+            0,  # Tilemap number
+            0, 0,  # Starting position in tilemap
+            192, 144  # Width and height
+        )
 
     def draw(self):
-        """This is the pyxel method that gets executed in every iteration of
-        the game (every frame). You need to put here all the code to draw the
-        sprites of the game.
-        """
-        # Erasing the previous screen
+        """Draw all the game elements."""
+
         pyxel.cls(0)
-        # Drawing the chef. Parameters of pyxel.blt are (x, y, sprite_tuple)
-        # The * is used to unpack the sprite tuple
-        pyxel.blt(self.chef.x, self.chef.y, *self.chef.image)
-        # A text to show the position of the chef, parameters of
-        # pyxel.text are (x, y, text, color)
-        pyxel.text(10, 10, f"({self.chef.x}, {self.chef.y})", 7)
+
+        # 1. Draw the background first
+        self.draw_kitchen()
+
+        # 2. Draw the stations on top
+        for station in self.stations:
+            station.draw()
+
+        # 3. Draw both chefs last
+        self.chef1.draw()
+        self.chef2.draw()
+
+
+

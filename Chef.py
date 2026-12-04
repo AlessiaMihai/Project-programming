@@ -2,7 +2,7 @@
 import pyxel
 import constants
 from Ingredient import Ingredient
-from Station import Station
+from station import Station
 
 class Chef:
     """Class representing the two chefs in the game."""

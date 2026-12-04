@@ -1,7 +1,7 @@
 
 import pyxel
 from Chef import Chef
-from Station import create_stations
+from kitchen import Kitchen
 
 
 class Board:
@@ -25,8 +25,9 @@ class Board:
         self.chef2 = Chef("down")
 
         # Create the kitchen stations
-        self.stations = create_stations()
+        self.kitchen = Kitchen()
 
+        self.stations = self.kitchen.stations
         self.chef1.stations = self.stations
         self.chef2.stations = self.stations
 
@@ -53,9 +54,7 @@ class Board:
         )
 
         # Draw the stations on top
-        for station in self.stations:
-            station.draw()
-
+        self.kitchen.draw()
         # Draw both chefs
         self.chef1.draw()
         self.chef2.draw()

@@ -19,6 +19,7 @@ service_board_height = 32 #height in pixels of the service board
 
 screen_width = cols * tile
 screen_height = service_board_height + rows * tile
+colkey = 0
 
 #KITCHEN LAYOUT
 floor = "floor" #walkable floor

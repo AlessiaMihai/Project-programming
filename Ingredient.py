@@ -27,7 +27,8 @@ class Ingredient:
     def chop(self):
         """Chop the ingredient if it can be chopped."""
 
-        if self.name in (constants.onion, constants.chorizo):
+        if self.name in (constants.onion, constants.chorizo,
+                         constants.tomato, constants.potato):
             self.state = constants.chopped
 
     def get_sprite(self):

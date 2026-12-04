@@ -147,7 +147,12 @@ class Chef:
             if self.held_ingredient is None:
                 self.pick_up_ingredient()
             else:
-                self.place_ingredient()
+                station = self.get_facing_station()
+
+                if station is not None and station.name == constants.chop:
+                    self.chop_ingredient()
+                else:
+                    self.place_ingredient()
 
         if pyxel.btnp(pyxel.KEY_SPACE):
             station = self.get_facing_station()
@@ -224,6 +229,14 @@ class Chef:
                         self.held_ingredient = station.held_ingredient
                         station.held_ingredient = None
                         print("PICKING UP FROM WORKTOP")
+
+    def chop_ingredient(self):
+        station = self.get_facing_station()
+
+        if station is not None:
+            if station.name == constants.chop:
+                if self.held_ingredient is not None:
+                    self.held_ingredient.chop()
 
 
     def draw(self):

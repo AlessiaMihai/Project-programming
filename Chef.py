@@ -1,4 +1,3 @@
-
 import pyxel
 
 
@@ -9,7 +8,7 @@ class Chef:
         """Initialize a chef depending on its side."""
 
         self.side = side
-        self.speed = 2
+        self.speed = 2 #speed of the chefs
 
         self.width = 16
         self.height = 16
@@ -41,7 +40,7 @@ class Chef:
 
         self.frame_index = 0
         self.animation_timer = 0
-        self.facing_left = False
+        self.facing_left = False #in order to mirror the sprite
 
         if side == "up":
             self.walk_frames = [(16, 0), (32, 0)]
@@ -67,11 +66,13 @@ class Chef:
 
             if pyxel.btn(pyxel.KEY_A):
                 self.x -= self.speed
+
                 self.facing_left = True
                 moving_horizontally = True
 
             if pyxel.btn(pyxel.KEY_D):
                 self.x += self.speed
+
                 self.facing_left = False
                 moving_horizontally = True
 
@@ -139,4 +140,3 @@ class Chef:
                 self.width, self.height,
                 0
             )
-

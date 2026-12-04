@@ -36,9 +36,12 @@ class Board:
         self.chef1.update()
         self.chef2.update()
 
-    def draw_kitchen(self):
-        """Draw the kitchen using the tilemap."""
+    def draw(self):
+        """Draw all the game elements."""
 
+        pyxel.cls(0)
+
+        # 1. Draw the background first
         pyxel.bltm(
             0, 32,  # Screen position
             0,  # Tilemap number
@@ -46,19 +49,11 @@ class Board:
             192, 144  # Width and height
         )
 
-    def draw(self):
-        """Draw all the game elements."""
-
-        pyxel.cls(0)
-
-        # 1. Draw the background first
-        self.draw_kitchen()
-
-        # 2. Draw the stations on top
+        # Draw the stations on top
         for station in self.stations:
             station.draw()
 
-        # 3. Draw both chefs last
+        # Draw both chefs
         self.chef1.draw()
         self.chef2.draw()
 

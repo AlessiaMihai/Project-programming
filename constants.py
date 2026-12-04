@@ -108,6 +108,12 @@ ingredient_sprites = {
 
     egg: {
         raw: (0, 64, 16, 16, 16)
+    },
+    tomato: {
+        raw: (0, 0, 16, 16, 16)
+    },
+    potato: {
+        raw: (0, 16, 16, 16, 16)
     }
 }
 

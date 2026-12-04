@@ -12,11 +12,16 @@ class Station:
         self.col = col
         self.row = row
 
+        self.width = constants.tile
+        self.height = constants.tile
+
         # Convert tile coordinates into pixels
         self.x = col * constants.tile
         self.y = constants.service_board_height + row * constants.tile
 
         self.image = constants.sprites[name]
+
+        self.held_ingredient = None
 
     def draw(self):
         """Draw the station without its transparent background."""
@@ -27,6 +32,13 @@ class Station:
             *self.image,
             colkey=0
         )
+        if self.held_ingredient is not None:
+            pyxel.blt(
+                self.x,
+                self.y,
+                *self.held_ingredient.get_sprite(),
+                colkey=0
+            )
 
 
 def create_stations():
@@ -42,5 +54,3 @@ def create_stations():
                 stations.append(Station(name, col, row))
 
     return stations
-
-

@@ -27,6 +27,9 @@ class Board:
         # Create the kitchen stations
         self.stations = create_stations()
 
+        self.chef1.stations = self.stations
+        self.chef2.stations = self.stations
+
         # Start the game
         pyxel.run(self.update, self.draw)
 
@@ -56,6 +59,3 @@ class Board:
         # Draw both chefs
         self.chef1.draw()
         self.chef2.draw()
-
-
-

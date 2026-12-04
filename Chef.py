@@ -1,5 +1,8 @@
-import pyxel
 
+import pyxel
+import constants
+from Ingredient import Ingredient
+from Station import Station
 
 class Chef:
     """Class representing the two chefs in the game."""
@@ -12,6 +15,8 @@ class Chef:
 
         self.width = 16
         self.height = 16
+
+        self.held_ingredient = None
 
         if side == "up":
             # Chef 1: upper side
@@ -42,6 +47,8 @@ class Chef:
         self.animation_timer = 0
         self.facing_left = False #in order to mirror the sprite
 
+        self.facing_direction = "right"
+
         if side == "up":
             self.walk_frames = [(16, 0), (32, 0)]
 
@@ -50,6 +57,11 @@ class Chef:
 
         self.x_image = 0 if side == "up" else 128
         self.y_image = 0
+
+        if side == "up":
+            self.carrying_sprite = (48, 0)
+        else:
+            self.carrying_sprite = (176, 0)
 
     def update(self):
         """Move the chef using the keyboard."""
@@ -61,8 +73,10 @@ class Chef:
             # Chef 1: WASD
             if pyxel.btn(pyxel.KEY_W):
                 self.y -= self.speed
+                self.facing_direction = "up"
             if pyxel.btn(pyxel.KEY_S):
                 self.y += self.speed
+                self.facing_direction = "down"
 
             if pyxel.btn(pyxel.KEY_A):
                 self.x -= self.speed
@@ -81,17 +95,21 @@ class Chef:
             # Chef 2: Arrow keys
             if pyxel.btn(pyxel.KEY_UP):
                 self.y -= self.speed
+                self.facing_direction = "up"
             if pyxel.btn(pyxel.KEY_DOWN):
                 self.y += self.speed
+                self.facing_direction = "down"
 
             if pyxel.btn(pyxel.KEY_LEFT):
                 self.x -= self.speed
                 self.facing_left = True
+                self.facing_direction = "left"
                 moving_horizontally = True
 
             if pyxel.btn(pyxel.KEY_RIGHT):
                 self.x += self.speed
                 self.facing_left = False
+                self.facing_direction = "right"
                 moving_horizontally = True
 
         # Walking animation when moving horizontally
@@ -120,23 +138,129 @@ class Chef:
         # Keep the chef inside the screen horizontally
         self.x = max(0, min(self.x, 192 - self.width))
 
+        if self.side == "up":
+            interact = pyxel.btnp(pyxel.KEY_LSHIFT)
+        else:
+            interact = pyxel.btnp(pyxel.KEY_RSHIFT)
+
+        if interact:
+            if self.held_ingredient is None:
+                self.pick_up_ingredient()
+            else:
+                self.place_ingredient()
+
+        if pyxel.btnp(pyxel.KEY_SPACE):
+            station = self.get_facing_station()
+
+            if station is not None:
+                print("Facing:", station.name)
+            else:
+                print("No station in front")
+
+
+    def get_facing_position(self):
+        if self.facing_direction == "up":
+            target_x = self.x
+            target_y = self.y - self.height
+
+        elif self.facing_direction == "down":
+            target_x = self.x
+            target_y = self.y + self.height
+
+        elif self.facing_direction == "left":
+            target_x = self.x - self.width
+            target_y = self.y
+
+        elif self.facing_direction == "right":
+            target_x = self.x + self.width
+            target_y = self.y
+
+        return target_x, target_y
+
+    def get_facing_station(self):
+        target_x, target_y = self.get_facing_position()
+
+        for station in self.stations:
+            if (target_x < station.x + station.width
+                    and target_x + self.width > station.x
+                    and target_y < station.y + station.height
+                    and target_y + self.height > station.y):
+                return station
+
+        return None
+
+    def pick_up_ingredient(self):
+        station = self.get_facing_station()
+
+        if station is not None:
+
+            if station.name in (constants.onion, constants.egg, constants.chorizo,
+                                constants.tomato, constants.potato):
+
+                if self.held_ingredient is None:
+                    self.held_ingredient = Ingredient(station.name, 0, 0)
+                    print("Picked up:", station.name)
+
+            elif station.name == constants.worktop:
+                if station.held_ingredient is not None:
+                    self.held_ingredient = station.held_ingredient
+                    station.held_ingredient = None
+                    print("Picked up from worktop!")
+
+    def place_ingredient(self):
+        station = self.get_facing_station()
+
+        if station is not None:
+            if station.name == constants.worktop:
+
+                if self.held_ingredient is not None:
+                    if station.held_ingredient is None:
+                        station.held_ingredient = self.held_ingredient
+                        self.held_ingredient = None
+                        print("Ingredient placed!")
+
+                else:
+                    if station.held_ingredient is not None:
+                        self.held_ingredient = station.held_ingredient
+                        station.held_ingredient = None
+                        print("PICKING UP FROM WORKTOP")
+
+
     def draw(self):
         """Draw the chef."""
 
-        if self.facing_left:
+        if self.held_ingredient is not None:
             pyxel.blt(
                 self.x, self.y,
                 0,
-                self.x_image, self.y_image,
-                -self.width, self.height,
+                self.carrying_sprite[0],
+                self.carrying_sprite[1],
+                self.width,
+                self.height,
                 0
             )
 
         else:
+            if self.facing_left:
+                pyxel.blt(
+                    self.x, self.y,
+                    0,
+                    self.x_image, self.y_image,
+                    -self.width, self.height,
+                    0
+                )
+            else:
+                pyxel.blt(
+                    self.x, self.y,
+                    0,
+                    self.x_image, self.y_image,
+                    self.width, self.height,
+                    0
+                )
+        if self.held_ingredient is not None:
             pyxel.blt(
-                self.x, self.y,
-                0,
-                self.x_image, self.y_image,
-                self.width, self.height,
-                0
+                self.x,
+                self.y - 12,
+                *self.held_ingredient.get_sprite(),
+                colkey=0
             )

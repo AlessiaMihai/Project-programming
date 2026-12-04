@@ -74,7 +74,7 @@ layout = [
      plates, worktop, worktop] #row8 last row
 
 ]
-# SPRITE COORDINATES
+# Sprite coordonates
 # Format: (image_bank, x_image, y_image, width, height)
 
 sprites = {
@@ -93,10 +93,22 @@ sprites = {
     worktop:(0, 16, 64, 16, 16),
     wall:(0,0, 64, 16, 16 )
 
+}
 
+ingredient_sprites = {
+    onion: {
+        raw: (0, 32, 16, 16, 16),
+        chopped: (0, 32, 32, 16, 16)
+    },
 
+    chorizo: {
+        raw: (0, 48, 16, 16, 16),
+        chopped: (0, 48, 32, 16, 16)
+    },
 
-
+    egg: {
+        raw: (0, 64, 16, 16, 16)
+    }
 }
 
 

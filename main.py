@@ -1,5 +1,6 @@
+import constants
+from board import Board
 
-from Board import Board
 
 # Creating the board also starts the game
-board = Board(192, 176)
+board = Board(constants.screen_width, constants.screen_height)

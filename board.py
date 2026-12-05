@@ -1,6 +1,6 @@
 
 import pyxel
-from Chef import Chef
+from chef import Chef
 from kitchen import Kitchen
 
 

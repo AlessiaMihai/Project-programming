@@ -18,6 +18,15 @@ class Station:
         self.width = constants.tile
         self.height = constants.tile
 
+    @property
+    def x(self):
+        """pixel x of the station"""
+        return self.col * constants.tile
+
+    @property
+    def y(self):
+        """pixel y of the station"""
+        return constants.service_board_height + self.row * constants.tile
 
     def put(self, item) -> bool:
         """It places an item on the station and returns true if it was placed,

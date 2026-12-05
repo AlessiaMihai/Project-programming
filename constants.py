@@ -20,6 +20,7 @@ service_board_height = 32 #height in pixels of the service board
 screen_width = cols * tile
 screen_height = service_board_height + rows * tile
 colkey = 0
+ingredient_offset = 4 #pixels between ingredients drawn on a dish
 
 #KITCHEN LAYOUT
 floor = "floor" #walkable floor
@@ -30,13 +31,20 @@ bin_shared = "bin" #shared bin
 chop = "chop" #cutting board
 blender = "blender"
 pan ="pan"
-plates = "plates"
+dish_stack = "plates"
 serve = "serve"
 onion = "onion"
 egg = "egg"
 chorizo = "chorizo"
 tomato = "tomato"
 potato = "potato"
+
+dish_empty = "empty"
+gazpacho = "gazpacho"
+omelette = "omelette"
+broken_eggs = "broken_eggs"
+blended_mess = "blended_mess" # blender with a wrong recipe
+cooked_mess = "cooked_mess"
 
 # chef movement
 chef_speed = 2
@@ -72,7 +80,7 @@ layout = [
     [floor, floor, floor, floor, floor, floor, floor, floor, floor, floor,
      floor, floor, ], #row7 row of floors
     [tomato, potato, worktop, worktop, worktop, chop, worktop, pan, worktop,
-     plates, worktop, worktop] #row8 last row
+     dish_stack, worktop, worktop] #row8 last row
 
 ]
 # Sprite coordonates
@@ -90,9 +98,9 @@ sprites = {
     tomato:(0, 0, 16, 16, 16),
     potato:(0, 16, 16, 16, 16),
     pan:(0, 112, 64, 16, 16),
-    plates:(0, 0 , 48, 16, 16),
+    dish_stack:(0, 128 , 64 , 16, 16),
     worktop:(0, 16, 64, 16, 16),
-    wall:(0,0, 64, 16, 16 )
+    wall:(0,32, 64, 16, 16 )
 
 }
 
@@ -120,4 +128,12 @@ ingredient_sprites = {
     }
 }
 
+dish_sprites = {
+     dish_empty:(0, 0, 48, 16, 16),
+     gazpacho:(0, 16, 48, 16, 16),
+     omelette: (0, 32, 48, 16, 16),
+     broken_eggs:(0, 48, 48, 16, 16),
+     blended_mess:(0, 64, 48, 16, 16),   # blender with a wrong recipe
+     cooked_mess:(0, 80, 48, 16, 16),  #pan with a wrong recipe
+}
 

@@ -1,5 +1,6 @@
 import constants
 from station import Station
+from workstations import Wall, Worktop, HandOver
 
 class Kitchen:
     """this class builds and holds very station of the kitchen"""
@@ -12,8 +13,16 @@ class Kitchen:
         for row in range(len(constants.layout)):
             for col in range(len(constants.layout[row])):
                 name = constants.layout[row][col]
-                if name in constants.sprites:
+                if name == constants.wall:
+                    self.stations.append(Wall(name, col, row))
+                elif name == constants.worktop:
+                    self.stations.append(Worktop(name, col, row))
+                elif name == constants.hand_over:
+                    self.stations.append(HandOver(name, col, row))
+                elif name in constants.sprites:
                     self.stations.append(Station(name, col, row))
+
+                print(type(self.stations[-1])) ###temprary to see it works
 
     def draw(self):
         """draw every station"""

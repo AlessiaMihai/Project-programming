@@ -37,7 +37,7 @@ class Station:
         self.content = None
         return item
 
-    def interact(self):
+    def interact(self, chef):
         """action done by the chef facing this station, it does nothing by
         default but subclasses override it"""
         pass

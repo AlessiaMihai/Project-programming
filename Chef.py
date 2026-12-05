@@ -186,9 +186,9 @@ class Chef:
         target_x, target_y = self.get_facing_position()
 
         for station in self.stations:
-            if (target_x < station.x + station.width
+            if (target_x < station.x + constants.tile
                     and target_x + self.width > station.x
-                    and target_y < station.y + station.height
+                    and target_y < station.y + constants.tile
                     and target_y + self.height > station.y):
                 return station
 
@@ -203,13 +203,12 @@ class Chef:
                                 constants.tomato, constants.potato):
 
                 if self.held_ingredient is None:
-                    self.held_ingredient = Ingredient(station.name, 0, 0)
+                    self.held_ingredient = Ingredient(station.name)
                     print("Picked up:", station.name)
 
             elif station.name == constants.worktop:
                 if station.held_ingredient is not None:
-                    self.held_ingredient = station.held_ingredient
-                    station.held_ingredient = None
+                    self.held_ingredient = station.take()
                     print("Picked up from worktop!")
 
     def place_ingredient(self):

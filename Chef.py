@@ -216,8 +216,9 @@ class Chef:
         station = self.get_facing_station()
 
         if station is not None:
-            if station.name == constants.worktop:
 
+            # Worktop
+            if station.name == constants.worktop:
                 if self.held_ingredient is not None:
                     if station.held_ingredient is None:
                         station.held_ingredient = self.held_ingredient
@@ -229,6 +230,13 @@ class Chef:
                         self.held_ingredient = station.held_ingredient
                         station.held_ingredient = None
                         print("PICKING UP FROM WORKTOP")
+
+            # Blender and pan
+            elif station.name in (constants.blender, constants.pan):
+                if self.held_ingredient is not None:
+                    station.ingredients.append(self.held_ingredient)
+                    self.held_ingredient = None
+                    print("Ingredient added to equipment!")
 
     def chop_ingredient(self):
         station = self.get_facing_station()

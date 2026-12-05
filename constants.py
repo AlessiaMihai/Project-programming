@@ -119,4 +119,15 @@ ingredient_sprites = {
     }
 }
 
+equipment_sprites = {
+    blender: {
+        "empty": (0, 96, 64, 16, 16),
+        "full": (0, 0, 80, 16, 16)
+    },
+    pan: {
+        "empty": (0, 112, 64, 16, 16),
+        "full": (0, 16, 80, 16, 16)
+    }
+}
+
 

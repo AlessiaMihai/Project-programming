@@ -22,16 +22,32 @@ class Station:
         self.image = constants.sprites[name]
 
         self.held_ingredient = None
+        self.ingredients = [] #empty list in which to store ingredients
 
     def draw(self):
-        """Draw the station without its transparent background."""
+        """Draw the station"""
 
-        pyxel.blt(
-            self.x,
-            self.y,
-            *self.image,
-            colkey=0
-        )
+        if self.name in (constants.blender, constants.pan):
+            if self.ingredients:
+                sprite = constants.equipment_sprites[self.name]["full"]
+            else:
+                sprite = constants.equipment_sprites[self.name]["empty"]
+
+            pyxel.blt(
+                self.x,
+                self.y,
+                *sprite,
+                colkey=0
+            )
+
+        else:
+            pyxel.blt(
+                self.x,
+                self.y,
+                *self.image,
+                colkey=0
+            )
+
         if self.held_ingredient is not None:
             pyxel.blt(
                 self.x,

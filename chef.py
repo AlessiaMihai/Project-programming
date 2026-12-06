@@ -16,7 +16,7 @@ class Chef:
         self.width = 16
         self.height = 16
 
-        self.held_dish = Dish()
+        self.held_dish = None
 
         if side == "up":
             # Chef 1: upper side

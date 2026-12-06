@@ -41,3 +41,9 @@ class Drawer(Station):
         chef carries one dish"""
         if chef.held_dish is not None:
             chef.held_dish.add(Ingredient(self.name))
+
+class Bin(Station):
+    """empties the dish the chef carries"""
+    def interact (self, chef):
+        if chef.held_dish is not None:
+            chef.held_dish.empty()

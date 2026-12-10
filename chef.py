@@ -1,8 +1,7 @@
-
 import pyxel
 import constants
-from Ingredient import Ingredient
-from Station import Station
+from dish import Dish
+
 
 class Chef:
     """Class representing the two chefs in the game."""
@@ -11,20 +10,20 @@ class Chef:
         """Initialize a chef depending on its side."""
 
         self.side = side
-        self.speed = 2 #speed of the chefs
+        self.speed = 2  # speed of the chefs
 
         self.width = 16
         self.height = 16
 
-        self.held_ingredient = None
+        self.held_dish = None
 
         if side == "up":
             # Chef 1: upper side
             self.x = 120
             self.y = 50
 
-            self.min_y = 48
-            self.max_y = 96 - self.height
+            self.min_y = constants.upper_min_y  # 48
+            self.max_y = constants.upper_max_y  # 80
 
             self.x_image = 0
             self.y_image = 0
@@ -32,10 +31,10 @@ class Chef:
         elif side == "down":
             # Chef 2: lower side
             self.x = 120
-            self.y = 178
+            self.y = constants.lower_max_y
 
-            self.min_y = 104
-            self.max_y = 160 - self.height
+            self.min_y = constants.lower_min_y  # 112
+            self.max_y = constants.lower_max_y  # 144
 
             self.x_image = 128
             self.y_image = 0
@@ -45,7 +44,7 @@ class Chef:
 
         self.frame_index = 0
         self.animation_timer = 0
-        self.facing_left = False #in order to mirror the sprite
+        self.facing_left = False  # in order to mirror the sprite
 
         self.facing_direction = "right"
 
@@ -144,15 +143,9 @@ class Chef:
             interact = pyxel.btnp(pyxel.KEY_RSHIFT)
 
         if interact:
-            if self.held_ingredient is None:
-                self.pick_up_ingredient()
-            else:
-                station = self.get_facing_station()
-
-                if station is not None and station.name == constants.chop:
-                    self.chop_ingredient()
-                else:
-                    self.place_ingredient()
+            station = self.get_facing_station()
+            if station is not None:
+                station.interact(self)
 
         if pyxel.btnp(pyxel.KEY_SPACE):
             station = self.get_facing_station()
@@ -162,8 +155,11 @@ class Chef:
             else:
                 print("No station in front")
 
-
     def get_facing_position(self):
+        """Top-left corner of the tile in front, measured from the chef's centre."""
+        centre_x = self.x + self.width // 2
+        centre_y = self.y + self.height // 2
+
         if self.facing_direction == "up":
             target_x = self.x
             target_y = self.y - self.height
@@ -185,16 +181,17 @@ class Chef:
     def get_facing_station(self):
         target_x, target_y = self.get_facing_position()
 
-        for station in self.stations:
-            if (target_x < station.x + station.width
-                    and target_x + self.width > station.x
-                    and target_y < station.y + station.height
-                    and target_y + self.height > station.y):
-                return station
+        # centre of the square in front
+        centre_x = target_x + self.width // 2
+        centre_y = target_y + self.height // 2
 
+        for station in self.stations:
+            if (station.x <= centre_x < station.x + constants.tile
+                    and station.y <= centre_y < station.y + constants.tile):
+                return station
         return None
 
-    def pick_up_ingredient(self):
+    """def pick_up_ingredient(self):
         station = self.get_facing_station()
 
         if station is not None:
@@ -203,22 +200,20 @@ class Chef:
                                 constants.tomato, constants.potato):
 
                 if self.held_ingredient is None:
-                    self.held_ingredient = Ingredient(station.name, 0, 0)
+                    self.held_ingredient = Ingredient(station.name)
                     print("Picked up:", station.name)
 
             elif station.name == constants.worktop:
                 if station.held_ingredient is not None:
-                    self.held_ingredient = station.held_ingredient
-                    station.held_ingredient = None
+                    self.held_ingredient = station.take()
                     print("Picked up from worktop!")
 
     def place_ingredient(self):
         station = self.get_facing_station()
 
         if station is not None:
-
-            # Worktop
             if station.name == constants.worktop:
+
                 if self.held_ingredient is not None:
                     if station.held_ingredient is None:
                         station.held_ingredient = self.held_ingredient
@@ -231,26 +226,33 @@ class Chef:
                         station.held_ingredient = None
                         print("PICKING UP FROM WORKTOP")
 
-            # Blender and pan
-            elif station.name in (constants.blender, constants.pan):
-                if self.held_ingredient is not None:
-                    station.ingredients.append(self.held_ingredient)
-                    self.held_ingredient = None
-                    print("Ingredient added to equipment!")
+                        """
 
+    def pick_up(self, dish):
+        """ takes a dish in hands, false if the hands are not free"""
+        if self.held_dish is not None:
+            return False
+        self.held_dish = dish
+        return True
+
+    def drop(self):
+        """drops the carried dish, none if there was none"""
+        dish = self.held_dish
+        self.held_dish = None
+        return dish
+
+    """
     def chop_ingredient(self):
         station = self.get_facing_station()
 
         if station is not None:
             if station.name == constants.chop:
-                if self.held_ingredient is not None:
-                    self.held_ingredient.chop()
-
+                if self.held_dish is not None:
+                    self.held_dish.chop()"""
 
     def draw(self):
         """Draw the chef."""
-
-        if self.held_ingredient is not None:
+        if self.held_dish is not None:
             pyxel.blt(
                 self.x, self.y,
                 0,
@@ -278,10 +280,5 @@ class Chef:
                     self.width, self.height,
                     0
                 )
-        if self.held_ingredient is not None:
-            pyxel.blt(
-                self.x,
-                self.y - 12,
-                *self.held_ingredient.get_sprite(),
-                colkey=0
-            )
+        if self.held_dish is not None:
+            self.held_dish.draw(self.x, self.y - 12)

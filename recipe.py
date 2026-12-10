@@ -8,13 +8,13 @@ class Recipe:
     def __init__(self, name, ingredients, equipment,
                  preparation, points, time_limit, penalty):
 
-        self.name = name
-        self.ingredients = ingredients
-        self.equipment = equipment
-        self.preparation = preparation
-        self.points = points
-        self.time_limit = time_limit
-        self.penalty = penalty
+        self.name = name # the name of the recipe
+        self.ingredients = ingredients # a list containing the required ingredients and their states
+        self.equipment = equipment # the workstation needed to make this recipe (blender or pan)
+        self.preparation = preparation # the resulting preparation
+        self.points = points  # points awarded when this recipe is successfully completed
+        self.time_limit = time_limit # time allowed to prepare this recipe
+        self.penalty = penalty  # points deducted if the dish is lost
 
     def matches(self, ingredients, equipment):
         """Check whether the ingredients and equipment match exactly."""
@@ -22,7 +22,7 @@ class Recipe:
         return (self.ingredients == ingredients
                 and self.equipment == equipment)
 
-
+# creating the three recipe objects
 gazpacho = Recipe(
     "Gazpacho",
     {
@@ -63,7 +63,7 @@ broken_eggs_chorizo = Recipe(
     60,
     6
 )
-
+# a list containing all available recipes
 recipes = [
     gazpacho,
     spanish_omelette,
@@ -71,7 +71,8 @@ recipes = [
 ]
 
 def find_recipe(ingredients, equipment):
+    # check each recipe in the list
     for recipe in recipes:
         if recipe.matches(ingredients, equipment):
-            return recipe
-    return None
+            return recipe  # return the recipe as soon as a match is found
+    return None # If no recipe matches, return None

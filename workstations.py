@@ -47,10 +47,17 @@ class Drawer(Station):
 
 class Bin(Station):
     """this is the class of the bin station which is shared by both chefs"""
+
     def interact(self, chef):
-        """empties the dish the chef carries"""
+        """Throws away the contents of the dish."""
+
         if chef.held_dish is not None:
+            # Remove all ingredients from the dish.
             chef.held_dish.empty()
+
+            # Reset the dish to an empty dish.
+            chef.held_dish.preparation = constants.dish_empty
+
 class ChoppingBoard(Station):
     """this is the class of the chopping board station"""
     def interact(self, chef):
@@ -74,20 +81,30 @@ class Blender(Station):
     """Blends all ingredients in a dish."""
 
     def interact(self, chef):
+        # get the dish currently carried by the chef
         carried = chef.held_dish
 
+        # only continue if the chef has a dish containing ingredients
         if carried is not None and not carried.is_empty():
+
+            # look for a recipe requiring these ingredients and a blender
             recipe = find_recipe(
                 carried.get_ingredient_set(),
                 constants.blender
             )
 
+            # if a matching recipe is found
             if recipe is not None:
+                # change the dish's preparation to the recipe result
                 carried.preparation = recipe.preparation
+                # Remove the original ingredients
                 carried.empty()
                 print("Prepared:", recipe.name)
+
+            # if no recipe matches
             else:
                 carried.empty()
+                # the ingredients become a blended mess
                 carried.preparation = constants.blended_mess
                 print("Blended mess!")
 
@@ -95,19 +112,32 @@ class Pan(Station):
     """Cooks all ingredients in a dish."""
 
     def interact(self, chef):
+        # get the dish currently carried by the chef
         carried = chef.held_dish
 
+        # only continue if the chef has a dish containing ingredients
         if carried is not None and not carried.is_empty():
+
+            # look for a recipe requiring these ingredients and a blender
             recipe = find_recipe(
                 carried.get_ingredient_set(),
                 constants.pan
             )
 
+            # if a matching recipe is found
             if recipe is not None:
+
+                # change the dish's preparation to the recipe result
                 carried.preparation = recipe.preparation
+                # Remove the original ingredients
                 carried.empty()
                 print("Prepared:", recipe.name)
+
+            # if no recipe matches
             else:
+
+                # Remove the original ingredients
                 carried.empty()
+                # the ingredients become a blended mess
                 carried.preparation = constants.cooked_mess
                 print("Cooked mess!")

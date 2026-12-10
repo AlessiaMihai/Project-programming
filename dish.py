@@ -39,13 +39,15 @@ class Dish:
         }
 
     def draw(self, x, y):
+        # draw the sprite corresponding to the dish's current preparation
         pyxel.blt(
             x, y,
             *constants.dish_sprites[self.preparation],
             colkey=constants.colkey
         )
 
+        # Draw any ingredients currently inside the dish
         offset = 0
         for ingredient in self.ingredients:
             ingredient.draw(x + offset, y)
-            offset += constants.ingredient_offset
+            offset += constants.ingredient_offset  # move the next ingredient slightly to the right

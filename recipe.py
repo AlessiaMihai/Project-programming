@@ -1,6 +1,5 @@
 import constants
 
-
 class Recipe:
     """Represents a recipe in the game."""
 
@@ -18,16 +17,26 @@ class Recipe:
     def matches(self, ingredients, equipment):
         """Check whether the ingredients and equipment match exactly."""
 
-        return (self.ingredients == ingredients
-                and self.equipment == equipment)
+        if self.equipment != equipment: #if the equipment does not math
+            return False
+        if len(self.ingredients) != len(ingredients): #if the ingredients
+            # quantity is different
+            return False
+        remaining = list(ingredients)
+        for pair in self.ingredients:
+            if pair in remaining:
+                remaining.remove(pair)
+            else:
+                return False
+        return True
 
 # creating the three recipe objects
 gazpacho = Recipe(
     "Gazpacho",
-    {
+    [
         (constants.tomato, constants.chopped),
         (constants.onion, constants.chopped)
-    },
+    ],
     constants.blender,
     constants.gazpacho,
     10,
@@ -37,11 +46,11 @@ gazpacho = Recipe(
 
 spanish_omelette = Recipe(
     "Spanish omelette",
-    {
+    [
         (constants.potato, constants.chopped),
         (constants.onion, constants.chopped),
         (constants.egg, constants.raw)
-    },
+    ],
     constants.pan,
     constants.omelette,
     12,
@@ -51,11 +60,11 @@ spanish_omelette = Recipe(
 
 broken_eggs_chorizo = Recipe(
     "Broken eggs with chorizo",
-    {
+    [
         (constants.potato, constants.chopped),
         (constants.egg, constants.raw),
         (constants.chorizo, constants.chopped)
-    },
+    ],
     constants.pan,
     constants.broken_eggs,
     12,

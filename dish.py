@@ -5,10 +5,10 @@ class Dish:
     """this class represents a dish/plate """
     def __init__(self):
         self.ingredients = []
-        self.preparation = constants.dish_empty #every new dish starts with the empty-dish sprite
+        self.preparation = None
 
     def is_empty(self):
-        if len(self.ingredients) == 0:
+        if len(self.ingredients) == 0 and self.preparation is None:
             return True
         else:
             return False
@@ -19,35 +19,45 @@ class Dish:
     def empty(self):
         """the empties to the bin"""
         self.ingredients = []
+        self.preparation = None
 
     def put_into(self, other):
         for ingredient in self.ingredients:
             other.add(ingredient)
+        if self.preparation is not None:
+            other.preparation = self.preparation
         self.empty()
 
 
 
     def chop_all(self):
-        if not self.is_empty():
-            for ingredient in self.ingredients:
-                ingredient.chop()
-
-    def get_ingredient_set(self):
-        return {
-            (ingredient.name, ingredient.state)
-            for ingredient in self.ingredients
-        }
-
-    def draw(self, x, y):
-        # draw the sprite corresponding to the dish's current preparation
-        pyxel.blt(
-            x, y,
-            *constants.dish_sprites[self.preparation],
-            colkey=constants.colkey
-        )
-
-        # Draw any ingredients currently inside the dish
-        offset = 0
+        """chop every ingredient that can be chopped"""
         for ingredient in self.ingredients:
-            ingredient.draw(x + offset, y)
-            offset += constants.ingredient_offset  # move the next ingredient slightly to the right
+            ingredient.chop()
+
+    def ingredient_and_state(self):
+        """return the (name, state) pair of the ingredients"""
+        pairs = []
+        for ingredient in self.ingredients:
+            pairs.append((ingredient.name, ingredient.state))
+        return pairs
+
+    def draw(self, x, y, show_plate = True):
+        """draw the dish(optional) and its ingredients"""
+        if show_plate:
+            if self.preparation is not None:
+                sprite = constants.dish_sprites[self.preparation]
+            else:
+                sprite = constants.dish_sprites[constants.dish_empty]
+            pyxel.blt(
+                x, y,
+                *sprite,
+                colkey=constants.colkey
+            )
+
+        # ingredients only when there is no preparation
+        if self.preparation is None:
+            offset = 0
+            for ingredient in self.ingredients:
+                ingredient.draw(x + offset, y)
+                offset += constants.ingredient_offset  # move the next ingredient slightly to the right

@@ -1,8 +1,8 @@
-import service_board
+
 from station import Station
 from dish import Dish
 from ingredient import Ingredient
-from recipe import find_recipe
+from recipe import RecipeBook
 import constants
 import pyxel
 
@@ -12,7 +12,7 @@ class Wall(Station):
     pass
 class Worktop(Station):
     """this is a subclass of station, it is the free worktop
-    It picks up, leave our pour a dish depending on what it holds"""
+    It picks up, leave or pour a dish depending on what it holds"""
     def interact(self, chef):
         carried = chef.held_dish
 
@@ -84,6 +84,7 @@ class ChoppingBoard(Station):
 
 class Blender(Station):
     """Blends all ingredients in a dish."""
+    recipes = RecipeBook()
 
     def interact(self, chef):
         """leave a dish to blend or to collect the result"""
@@ -97,7 +98,8 @@ class Blender(Station):
 
                     self.put(Dish())
                     carried.put_into(self.content)
-                    recipe = find_recipe(self.content.ingredient_and_state(),
+                    recipe = self.recipes.find_recipe(
+                        self.content.ingredient_and_state(),
                                          constants.blender)
                     # if a matching recipe is found
                     if recipe is not None:
@@ -120,6 +122,7 @@ class Blender(Station):
 
 class Pan(Station):
     """Cooks all ingredients in a dish."""
+    recipes = RecipeBook()
 
     def interact(self, chef):
         """leave a dish to cook or collect the result"""
@@ -132,7 +135,8 @@ class Pan(Station):
                 if self.content is None:
                     self.put(Dish())
                     carried.put_into(self.content)
-                    recipe=find_recipe(self.content.ingredient_and_state(),
+                    recipe=self.recipes.find_recipe(
+                        self.content.ingredient_and_state(),
                                        constants.pan)
 
                     # if a matching recipe is found

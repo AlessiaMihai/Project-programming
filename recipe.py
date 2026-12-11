@@ -30,57 +30,61 @@ class Recipe:
                 return False
         return True
 
-# creating the three recipe objects
-gazpacho = Recipe(
-    "Gazpacho",
-    [
-        (constants.tomato, constants.chopped),
-        (constants.onion, constants.chopped)
-    ],
-    constants.blender,
-    constants.gazpacho,
-    10,
-    48,
-    5
-)
 
-spanish_omelette = Recipe(
-    "Spanish omelette",
-    [
-        (constants.potato, constants.chopped),
-        (constants.onion, constants.chopped),
-        (constants.egg, constants.raw)
-    ],
-    constants.pan,
-    constants.omelette,
-    12,
-    60,
-    6
-)
+class RecipeBook:
+    """Represents a recipe in the game."""
+    def __init__(self):
+        # creating the three recipe objects
+        gazpacho = Recipe(
+            "Gazpacho",
+            [
+                (constants.tomato, constants.chopped),
+                (constants.onion, constants.chopped)
+            ],
+            constants.blender,
+            constants.gazpacho,
+            10,
+            48,
+            5
+        )
 
-broken_eggs_chorizo = Recipe(
-    "Broken eggs with chorizo",
-    [
-        (constants.potato, constants.chopped),
-        (constants.egg, constants.raw),
-        (constants.chorizo, constants.chopped)
-    ],
-    constants.pan,
-    constants.broken_eggs,
-    12,
-    60,
-    6
-)
-# a list containing all available recipes
-recipes = [
-    gazpacho,
-    spanish_omelette,
-    broken_eggs_chorizo
-]
+        spanish_omelette = Recipe(
+            "Spanish omelette",
+            [
+                (constants.potato, constants.chopped),
+                (constants.onion, constants.chopped),
+                (constants.egg, constants.raw)
+            ],
+            constants.pan,
+            constants.omelette,
+            12,
+            60,
+            6
+        )
 
-def find_recipe(ingredients, equipment):
-    # check each recipe in the list
-    for recipe in recipes:
-        if recipe.matches(ingredients, equipment):
-            return recipe  # return the recipe as soon as a match is found
-    return None # If no recipe matches, return None
+        broken_eggs_chorizo = Recipe(
+            "Broken eggs with chorizo",
+            [
+                (constants.potato, constants.chopped),
+                (constants.egg, constants.raw),
+                (constants.chorizo, constants.chopped)
+            ],
+            constants.pan,
+            constants.broken_eggs,
+            12,
+            60,
+            6
+        )
+        # a list containing all available recipes
+        self.recipes = [
+            gazpacho,
+            spanish_omelette,
+            broken_eggs_chorizo
+        ]
+
+    def find_recipe(self, ingredients, equipment):
+        # check each recipe in the list
+        for recipe in self.recipes:
+            if recipe.matches(ingredients, equipment):
+                return recipe  # return the recipe as soon as a match is found
+        return None # If no recipe matches, return None

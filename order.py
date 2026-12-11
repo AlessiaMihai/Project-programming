@@ -1,5 +1,5 @@
 import constants
-
+import pyxel
 
 class Order:
     """a customer order: a recipe and the time left to deliver it"""
@@ -18,3 +18,8 @@ class Order:
     def matches(self, dish):
         """returns true if the dish has the finished preparation"""
         return dish.preparation == self.recipe.preparation
+
+    def draw(self, x, y):
+        pyxel.blt(x, y, *constants.dish_sprites[self.recipe.preparation],
+                  colkey=constants.colkey)
+        pyxel.text(x + 18, y + 4, str(self.frames_left // constants.fps), 7 )

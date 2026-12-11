@@ -65,3 +65,5 @@ class Board:
         # Draw both chefs
         self.chef1.draw()
         self.chef2.draw()
+
+        self.service_board.draw()

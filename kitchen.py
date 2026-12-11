@@ -1,11 +1,13 @@
 import constants
 from station import Station
-from workstations import Wall, Worktop, HandOver, DishStack, Drawer, Bin, ChoppingBoard, Blender, Pan
+from workstations import (Wall, Worktop, HandOver, DishStack, Drawer, Bin,
+                          ChoppingBoard, Blender, Pan, DeliveryCounter)
 
 
 class Kitchen:
     """this class builds and holds very station of the kitchen"""
-    def __init__(self):
+    def __init__(self, service_board):
+        self.service_board = service_board
         self.stations = []
         self.create_station() #it executes the method
 
@@ -32,6 +34,9 @@ class Kitchen:
                     self.stations.append(Blender(name, col, row))
                 elif name == constants.pan:
                     self.stations.append(Pan(name, col, row))
+                elif name == constants.serve:
+                    self.stations.append(DeliveryCounter(name, col, row,
+                                                         self.service_board))
                 elif name in constants.sprites:
                     self.stations.append(Station(name, col, row))
 

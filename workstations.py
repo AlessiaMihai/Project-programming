@@ -1,3 +1,4 @@
+import service_board
 from station import Station
 from dish import Dish
 from ingredient import Ingredient
@@ -153,3 +154,15 @@ class Pan(Station):
         else:
             sprite = constants.working_sprites[self.name]
         pyxel.blt(self.x, self.y, *sprite, colkey =constants.colkey)
+
+class DeliveryCounter(Station):
+    """this is the class of the delivery counter station"""
+    def __init__(self, name, col, row, service_board):
+        super().__init__(name, col, row)
+        self.service_board = service_board
+    def interact(self, chef):
+        """deliver the dish if it full"""
+        if (chef.side == "up" and chef.held_dish is not None and not
+        chef.held_dish.is_empty()):
+            dish = chef.drop()
+            self.service_board.deliver(dish)

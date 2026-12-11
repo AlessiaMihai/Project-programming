@@ -21,7 +21,7 @@ screen_width = cols * tile
 screen_height = service_board_height + rows * tile
 colkey = 0
 ingredient_offset = 4 #pixels between ingredients drawn on a dish
-
+fps = 30 #frames per second
 #KITCHEN LAYOUT
 floor = "floor" #walkable floor
 wall = "wall" #wall dividing the counter
@@ -135,4 +135,10 @@ dish_sprites = {
      broken_eggs:(0, 48, 48, 16, 16),
      blended_mess:(0, 64, 48, 16, 16),   # blender with a wrong recipe
      cooked_mess:(0, 80, 48, 16, 16),  #pan with a wrong recipe
+}
+
+working_sprites = {
+
+    blender: (0, 0, 80, 16, 16),
+    worktop: (0, 16, 80, 16, 16),
 }

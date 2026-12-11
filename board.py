@@ -2,6 +2,7 @@
 import pyxel
 from chef import Chef
 from kitchen import Kitchen
+from service_board import ServiceBoard
 
 
 class Board:
@@ -24,8 +25,13 @@ class Board:
         self.chef1 = Chef("up")
         self.chef2 = Chef("down")
 
-        # Create the kitchen stations
-        self.kitchen = Kitchen()
+
+        self.service_board = ServiceBoard()
+
+        #create the kitchen, it gives the board to the delivery counter
+        self.kitchen = Kitchen(self.service_board)
+
+
 
         self.stations = self.kitchen.stations
         self.chef1.stations = self.stations
@@ -39,6 +45,7 @@ class Board:
 
         self.chef1.update()
         self.chef2.update()
+        self.service_board.update()
 
     def draw(self):
         """Draw all the game elements."""

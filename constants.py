@@ -140,5 +140,12 @@ dish_sprites = {
 working_sprites = {
 
     blender: (0, 0, 80, 16, 16),
-    worktop: (0, 16, 80, 16, 16),
+    pan: (0, 16, 80, 16, 16),
 }
+
+#service board constants
+service_seconds = 130
+max_orders = 3
+max_failures = 3
+first_order_delay = 3 #seconds until the first order
+orders_first_level = 4

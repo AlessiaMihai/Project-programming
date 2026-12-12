@@ -12,16 +12,25 @@ class Ingredient:
     def __init__(self, name):
         """Initialize an ingredient and its raw by default."""
 
-        self.name = name
-        self.state = constants.raw
+        self.__name = name
+        self.__state = constants.raw
+
+    @property
+    def name(self):
+        """name of the ingredient, read only"""
+        return self.__name
+    @property
+    def state(self):
+        """state of the ingredient, read only"""
+        return self.__state
 
 
     def chop(self):
         """Chop the ingredient if it can be chopped."""
 
-        if self.name in (constants.onion, constants.chorizo,
+        if self.__name in (constants.onion, constants.chorizo,
                          constants.tomato, constants.potato):
-            self.state = constants.chopped
+            self.__state = constants.chopped
 
 
     def draw(self, x, y):

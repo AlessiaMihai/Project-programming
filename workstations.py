@@ -26,12 +26,6 @@ class Worktop(Station):
             if not carried.is_empty():
                 carried.put_into(self.content)
 
-
-
-class HandOver(Worktop):
-    """it works like a surface but both chefs can reach it"""
-    pass
-
 class DishStack(Station):
     """unlimited source of empty dishes, only chef 2 can take them"""
     def interact(self, chef):
@@ -90,12 +84,10 @@ class Blender(Station):
         """leave a dish to blend or to collect the result"""
         # get the dish currently carried by the chef
         carried = chef.held_dish
-
         # only continue if the chef has a dish containing ingredients
         if carried is not None:
             if not carried.is_empty():
                 if self.content is None:
-
                     self.put(Dish())
                     carried.put_into(self.content)
                     recipe = self.recipes.find_recipe(
@@ -106,8 +98,6 @@ class Blender(Station):
                         self.content.preparation = recipe.preparation
                     else:
                         self.content.preparation = constants.blended_mess
-
-
             else:
                 if self.content is not None:
                     self.content.put_into(carried)
@@ -163,10 +153,10 @@ class DeliveryCounter(Station):
     """this is the class of the delivery counter station"""
     def __init__(self, name, col, row, service_board):
         super().__init__(name, col, row)
-        self.service_board = service_board
+        self.__service_board = service_board
     def interact(self, chef):
-        """deliver the dish if it full"""
+        """deliver the dish if it is full"""
         if (chef.side == "up" and chef.held_dish is not None and not
         chef.held_dish.is_empty()):
             dish = chef.drop()
-            self.service_board.deliver(dish)
+            self.__service_board.deliver(dish)

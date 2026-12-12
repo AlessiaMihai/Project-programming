@@ -1,6 +1,6 @@
 import constants
 from station import Station
-from workstations import (Wall, Worktop, HandOver, DishStack, Drawer, Bin,
+from workstations import (Wall, Worktop, DishStack, Drawer, Bin,
                           ChoppingBoard, Blender, Pan, DeliveryCounter)
 
 
@@ -21,7 +21,7 @@ class Kitchen:
                 elif name == constants.worktop:
                     self.stations.append(Worktop(name, col, row))
                 elif name == constants.hand_over:
-                    self.stations.append(HandOver(name, col, row))
+                    self.stations.append(Worktop(name, col, row))
                 elif name == constants.dish_stack:
                     self.stations.append(DishStack(name, col, row))
                 elif name in constants.ingredient_sprites:

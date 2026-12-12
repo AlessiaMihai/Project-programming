@@ -28,8 +28,6 @@ class Dish:
             other.preparation = self.preparation
         self.empty()
 
-
-
     def chop_all(self):
         """chop every ingredient that can be chopped"""
         for ingredient in self.ingredients:

@@ -51,6 +51,9 @@ class Station:
         default but subclasses override it"""
         pass
 
+    def clear(self):
+        """reset"""
+        self.content = None
 
     def draw(self):
         """Draw the station without its transparent background and on top

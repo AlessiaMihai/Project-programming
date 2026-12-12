@@ -1,6 +1,6 @@
 import pyxel
 import constants
-from dish import Dish
+
 
 
 class Chef:
@@ -63,6 +63,15 @@ class Chef:
             self.x_image = 128
             self.carrying_sprite = (176, 0)
 
+        self.start_x = self.x  # initial x
+        self.start_y = self.y  # initial y
+
+    def reset(self):
+        """go back to the starting position"""
+        self.held_dish = None
+        self.x = self.start_x
+        self.y = self.start_y
+        self.facing_direction = "right"
 
     def update(self):
         """Move the chef using the keyboard."""

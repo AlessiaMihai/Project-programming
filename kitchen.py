@@ -42,6 +42,11 @@ class Kitchen:
 
                 print(type(self.stations[-1])) ###temprary to see it works
 
+    def clear(self):
+        """reset"""
+        for station in self.stations:
+            station.clear()
+
     def draw(self):
         """draw every station"""
         for station in self.stations:

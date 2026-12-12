@@ -19,6 +19,7 @@ class ServiceBoard:
         self.interval = (constants.service_seconds * constants.fps //
                          self.orders_to_create)
         self.next_order = constants.first_order_delay * constants.fps
+        self.level = 1
 
     def generate_orders(self):
         """creates random orders"""
@@ -42,6 +43,21 @@ class ServiceBoard:
         if not found:
             self.failures += 1
 
+    def game_over(self):
+        return self.failures >= constants.max_failures
+
+    def finish(self):
+        return self.time_left <= 0
+
+    def new_level(self):
+        """start the next level and keep the score and failures"""
+        self.level += 1
+        self.orders = []
+        self.time_left = constants.service_seconds * constants.fps
+        self.time_passed = 0
+        self.orders_to_create = constants.orders_first_level + self.level -1
+        self.interval = (constants.service_seconds * constants.fps // self.orders_to_create)
+        self.next_order = constants.first_order_delay * constants.fps
 
     def update(self):
         """update the score"""

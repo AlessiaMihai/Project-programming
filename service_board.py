@@ -80,11 +80,11 @@ class ServiceBoard:
 
     def draw(self):
         """draw the score, the failures and the time left"""
-        pyxel.text(100, 4, "Score: " + str(self.score), 7)
-        pyxel.text(100, 12, "Failures: " + str(self.failures), 7)
-        pyxel.text(100, 20, "Time left: " + str(self.time_left //
+        pyxel.text(130, 4, "Score: " + str(self.score), 7)
+        pyxel.text(130, 12, "Failures: " + str(self.failures), 7)
+        pyxel.text(130, 20, "Time left: " + str(self.time_left //
                                                 constants.fps), 7)
         x = 2
         for order in self.orders:
-            order.draw(x, 8)
-            x += 32
+            order.draw(x, 0)
+            x += 38

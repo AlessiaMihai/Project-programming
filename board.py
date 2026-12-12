@@ -90,10 +90,10 @@ class Board:
                 self.service_board.score), 7)
             pyxel.text(60, 92, "Level reached: " + str(self.service_board.level), 7)
         elif self.service_board.finish():
-            pyxel.rect(30, 62, 132, 60, 0)  # black box behind game over
-            pyxel.rectb(30, 62, 132, 60, 10)
-            pyxel.text(60, 60, "TIME UP: End of service", 10)
-            pyxel.text(60, 80, "Score: " + str(
+            pyxel.rect(40, 66, 112, 50, 0)  # black box behind game over
+            pyxel.rectb(40, 66, 112, 50, 10)
+            pyxel.text(45, 72, "TIME UP: End of service", 10)
+            pyxel.text(60, 84, "Score: " + str(
                 self.service_board.score), 7)
-            pyxel.text(60, 90, "Level: " + str(self.service_board.level), 7)
-            pyxel.text(45, 96, "press ENTER : next level", 7)
+            pyxel.text(60, 92, "Level: " + str(self.service_board.level), 7)
+            pyxel.text(45, 105, "press ENTER : next level", 7)

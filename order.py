@@ -22,4 +22,10 @@ class Order:
     def draw(self, x, y):
         pyxel.blt(x, y, *constants.dish_sprites[self.recipe.preparation],
                   colkey=constants.colkey)
+        offset = 0
+        for name, state in self.recipe.ingredients:
+            sprite = constants.ingredient_sprites[name][constants.raw]
+            pyxel.blt(x+offset, y+14, *sprite, colkey=constants.colkey)
+            offset += 10
+
         pyxel.text(x + 18, y + 4, str(self.frames_left // constants.fps), 7 )

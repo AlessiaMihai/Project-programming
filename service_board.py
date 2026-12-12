@@ -6,85 +6,113 @@ from order import Order
 from recipe import RecipeBook
 
 class ServiceBoard:
-    """keeps the waiting orders, the score and the failures"""
+    """keeps the waiting orders, the score and the failures
+    Attributes:
+        __orders : Order objects waiting to be delivered
+        __score : points of the team , is a int and never below 0
+        __failures : mistakes so far
+        __level : current level, starts at 1
+        __recipes : recipes to choose from ar random
+        __time_left : frames left in the current level
+        __time_passed : frames since the game started
+        __orders_to_create : orders still to be generated in the game
+        __interval : frames between each order
+        __next_order : frame at which the next order is due
+        """
     def __init__(self):
         """start with no orders, no points and no failures"""
-        self.orders = []
-        self.score = 0
-        self.failures = 0
-        self.time_left = constants.service_seconds * constants.fps
-        self.recipes = RecipeBook().recipes
-        self.time_passed = 0
-        self.orders_to_create = constants.orders_first_level
-        self.interval = (constants.service_seconds * constants.fps //
-                         self.orders_to_create)
-        self.next_order = constants.first_order_delay * constants.fps
-        self.level = 1
+        self.__orders = []
+        self.__score = 0
+        self.__failures = 0
+        self.__time_left = constants.service_seconds * constants.fps
+        self.__recipes = RecipeBook().recipes
+        self.__time_passed = 0
+        self.__orders_to_create = constants.orders_first_level
+        self.__interval = (constants.service_seconds * constants.fps //
+                         self.__orders_to_create)
+        self.__next_order = constants.first_order_delay * constants.fps
+        self.__level = 1
+
+    @property
+    def score(self):
+        """return the score"""
+        return self.__score
+    @property
+    def level(self):
+        """return the level"""
+        return self.__level
+
 
     def generate_orders(self):
         """creates random orders"""
-        if (self.orders_to_create > 0 and self.time_passed >=
-                self.next_order and len(self.orders) < constants.max_orders):
-            index = random.randint(0, len(self.recipes) - 1)
-            self.orders.append(Order(self.recipes[index]))
-            print("order created", len(self.orders))
-            self.orders_to_create -= 1
-            self.next_order += self.interval
+        if (self.__orders_to_create > 0 and self.__time_passed >=
+                self.__next_order and len(self.__orders) <
+                constants.max_orders):
+            index = random.randint(0, len(self.__recipes) - 1)
+            self.__orders.append(Order(self.__recipes[index]))
+            print("order created", len(self.__orders))
+            self.__orders_to_create -= 1
+            self.__next_order += self.__interval
 
 
     def deliver(self, dish):
-        """deliver a dish, it complete the matching order or add a failure"""
+        """deliver a dish, complete the matching order or add a failure"""
         found = False
-        for order in self.orders:
+        for order in self.__orders:
             if order.matches(dish) and not found:
                 found = True
-                self.score += order.recipe.points
-                self.orders.remove(order)
+                self.__score += order.recipe.points
+                self.__orders.remove(order)
         if not found:
-            self.failures += 1
+            self.__failures += 1
 
     def game_over(self):
-        return self.failures >= constants.max_failures
+        """true if the team has reached the maximum number of failures"""
+        return self.__failures >= constants.max_failures
 
     def finish(self):
-        return self.time_left <= 0
+        """true if the time has run out"""
+        return self.__time_left <= 0
 
     def new_level(self):
-        """start the next level and keep the score and failures"""
-        self.level += 1
-        self.orders = []
-        self.time_left = constants.service_seconds * constants.fps
-        self.time_passed = 0
-        self.orders_to_create = constants.orders_first_level + self.level -1
-        self.interval = (constants.service_seconds * constants.fps // self.orders_to_create)
-        self.next_order = constants.first_order_delay * constants.fps
+        """start the next level or new game and keep the score and failures"""
+        self.__level += 1
+        self.__orders = []
+        self.__time_left = constants.service_seconds * constants.fps
+        self.__time_passed = 0
+        self.__orders_to_create = (constants.orders_first_level +
+                                   self.__level -1)
+        self.__interval = (constants.service_seconds * constants.fps //
+                          self.__orders_to_create)
+        self.__next_order = constants.first_order_delay * constants.fps
 
     def update(self):
-        """update the score"""
-        self.time_passed += 1
+        """count down the time, run out of time orders and create new ones"""
+        self.__time_passed += 1
         self.generate_orders()
-        if self.time_left > 0:
-            self.time_left -= 1
+        if self.__time_left > 0:
+            self.__time_left -= 1
 
+        #first collect the expired orders and remove them
         out_of_time = []
-        for order in self.orders:
+        for order in self.__orders:
             order.update()
             if order.run_out():
                 out_of_time.append(order)
         for order in out_of_time:
-            self.score -= order.recipe.penalty
-            if self.score < 0: #the score can´t be negative
-                self.score = 0
-            self.failures += 1
-            self.orders.remove(order)
+            self.__score -= order.recipe.penalty
+            if self.score < 0: #the score cannot be negative
+                self.__score = 0
+            self.__failures += 1
+            self.__orders.remove(order)
 
     def draw(self):
-        """draw the score, the failures and the time left"""
-        pyxel.text(130, 4, "Score: " + str(self.score), 7)
-        pyxel.text(130, 12, "Failures: " + str(self.failures), 7)
-        pyxel.text(130, 20, "Time left: " + str(self.time_left //
+        """draw the score, the failures, the level and the time left"""
+        pyxel.text(130, 4, "Score: " + str(self.__score), 7)
+        pyxel.text(130, 12, "Failures: " + str(self.__failures), 7)
+        pyxel.text(130, 20, "Time left: " + str(self.__time_left //
                                                 constants.fps), 7)
         x = 2
-        for order in self.orders:
+        for order in self.__orders:
             order.draw(x, 0)
             x += 38

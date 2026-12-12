@@ -7,9 +7,7 @@ import constants
 import pyxel
 
 """this file will contain all the workstations and are subclasses of Station"""
-class Wall(Station):
-    """this is a subclass of station, it is the wall of the dividing counter so it holds nothing and does nothing"""
-    pass
+
 class Worktop(Station):
     """this is a subclass of station, it is the free worktop
     It picks up, leave or pour a dish depending on what it holds"""
@@ -78,7 +76,9 @@ class ChoppingBoard(Station):
 
 class Blender(Station):
     """Blends all ingredients in a dish."""
-    recipes = RecipeBook()
+    def __init__(self, name, col, row):
+        super().__init__(name, col, row)
+        self.__recipes = RecipeBook()
 
     def interact(self, chef):
         """leave a dish to blend or to collect the result"""
@@ -90,7 +90,7 @@ class Blender(Station):
                 if self.content is None:
                     self.put(Dish())
                     carried.put_into(self.content)
-                    recipe = self.recipes.find_recipe(
+                    recipe = self.__recipes.find_recipe(
                         self.content.ingredient_and_state(),
                                          constants.blender)
                     # if a matching recipe is found
@@ -112,7 +112,9 @@ class Blender(Station):
 
 class Pan(Station):
     """Cooks all ingredients in a dish."""
-    recipes = RecipeBook()
+    def __init__(self, name, col, row):
+        super().__init__(name, col, row)
+        self.__recipes = RecipeBook()
 
     def interact(self, chef):
         """leave a dish to cook or collect the result"""
@@ -125,7 +127,7 @@ class Pan(Station):
                 if self.content is None:
                     self.put(Dish())
                     carried.put_into(self.content)
-                    recipe=self.recipes.find_recipe(
+                    recipe=self.__recipes.find_recipe(
                         self.content.ingredient_and_state(),
                                        constants.pan)
 
@@ -135,8 +137,6 @@ class Pan(Station):
                         self.content.preparation = recipe.preparation
                     else:
                         self.content.preparation = constants.cooked_mess
-
-
             else:
                 if self.content is not None:
                     self.content.put_into(carried)

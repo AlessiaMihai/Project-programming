@@ -3,6 +3,7 @@ import pyxel
 from chef import Chef
 from kitchen import Kitchen
 from service_board import ServiceBoard
+from music import Music
 
 
 class Board:
@@ -25,29 +26,34 @@ class Board:
         # Load the sprites
         pyxel.load("assets/resources.pyxres")
 
+        self.__music = Music(self.__service_board)
         # Create both chefs
         self.__chef1 = Chef("up", self.__kitchen.stations)
         self.__chef2 = Chef("down", self.__kitchen.stations)
-
-
-        self.__stations = self.__kitchen.stations
-        self.__chef1.stations = self.__stations
-        self.__chef2.stations = self.__stations
 
         # Start the game
         pyxel.run(self.update, self.draw)
 
     def update(self):
         """Update the position of both chefs."""
-        if not self.__service_board.game_over():
-            if self.__service_board.finish():
+        self.__music.update()
+
+        if not self.__service_board.game_over() and not self.__service_board.finish():
+            self.__chef1.update()
+            self.__chef2.update()
+            self.__service_board.update()
+        elif (self.__service_board.finish() and not
+        self.__service_board.game_over()) and pyxel.btnp(pyxel.KEY_RETURN):
+            self.next_level()
+        #if (not self.__service_board.game_over() and
+        #        not self.__service_board.finish()):
                 #level finished without game over and waiting for enter
-                if pyxel.btn(pyxel.KEY_RETURN):
-                    self.next_level()
-            else:
-                self.__chef1.update()
-                self.__chef2.update()
-                self.__service_board.update()
+        #       if pyxel.btnp(pyxel.KEY_RETURN):
+        #          self.next_level()
+        #    else:
+        #        self.__chef1.update()
+        #        self.__chef2.update()
+        #        self.__service_board.update()
 
     def next_level(self):
         """begin the next level"""
@@ -68,13 +74,11 @@ class Board:
             0, 0,  # Starting position in tilemap
             192, 144  # Width and height
         )
-
         # Draw the stations on top
         self.__kitchen.draw()
         # Draw both chefs
         self.__chef1.draw()
         self.__chef2.draw()
-
         self.__service_board.draw()
 
         #message on top if it is game over

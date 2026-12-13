@@ -63,8 +63,11 @@ class ServiceBoard:
                 found = True
                 self.__score += order.recipe.points
                 self.__orders.remove(order)
+                pyxel.play(constants.channel_effects,
+                           constants.sound_deliver_ok)
         if not found:
             self.__failures += 1
+            pyxel.play(constants.channel_effects, constants.sound_deliver_bad)
 
     def game_over(self):
         """true if the team has reached the maximum number of failures"""
@@ -105,6 +108,7 @@ class ServiceBoard:
                 self.__score = 0
             self.__failures += 1
             self.__orders.remove(order)
+            pyxel.play(constants.channel_effects, constants.sound_deliver_bad)
 
     def draw(self):
         """draw the score, the failures, the level and the time left"""

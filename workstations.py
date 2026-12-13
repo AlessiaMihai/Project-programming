@@ -63,6 +63,7 @@ class ChoppingBoard(Station):
                     self.put(Dish())
                     carried.put_into(self.content)
                     self.content.chop_all()
+                    pyxel.play(constants.channel_effects, constants.sound_chop)
             elif self.content is not None:
                 #dish is empty and the station is not empty
                 self.content.put_into(carried)
@@ -96,8 +97,12 @@ class Blender(Station):
                     # if a matching recipe is found
                     if recipe is not None:
                         self.content.preparation = recipe.preparation
+                        pyxel.play(constants.channel_effects,
+                                   constants.sound_blend)
                     else:
                         self.content.preparation = constants.blended_mess
+                        pyxel.play(constants.channel_effects,
+                                   constants.sound_deliver_bad)
             else:
                 if self.content is not None:
                     self.content.put_into(carried)
@@ -120,7 +125,6 @@ class Pan(Station):
         """leave a dish to cook or collect the result"""
         # get the dish currently carried by the chef
         carried = chef.held_dish
-
         # only continue if the chef has a dish containing ingredients
         if carried is not None:
             if not carried.is_empty():
@@ -135,8 +139,12 @@ class Pan(Station):
                     if recipe is not None:
 
                         self.content.preparation = recipe.preparation
+                        pyxel.play(constants.channel_effects,
+                                   constants.sound_blend)
                     else:
                         self.content.preparation = constants.cooked_mess
+                        pyxel.play(constants.channel_effects,
+                                   constants.sound_deliver_bad)
             else:
                 if self.content is not None:
                     self.content.put_into(carried)

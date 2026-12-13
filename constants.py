@@ -151,3 +151,18 @@ first_order_delay = 3 #seconds until the first order
 orders_first_level = 4
 
 
+# sounds: channels, sound slots and music slots
+channel_music = 0
+channel_effects = 2 # the music uses channels 0 and 1
+sound_chop = 2
+sound_pan = 1
+sound_blend = 3
+sound_deliver_ok = 5
+sound_deliver_bad = 6
+sound_game_over = 7
+music_background = 0
+music_level_complete = 8
+
+state_playing = "playing"
+state_finished = "finished"
+state_game_over = "game_over"
